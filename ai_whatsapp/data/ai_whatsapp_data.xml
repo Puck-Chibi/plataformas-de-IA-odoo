@@ -48,23 +48,6 @@
         <field name="is_active" eval="True"/>
     </record>
 
-    <!-- Add the WhatsApp template selector prompt if not already in ai_core -->
-    <record id="prompt_whatsapp_selector" model="ai.prompt">
-        <field name="name">WhatsApp Template Selector</field>
-        <field name="technical_name">whatsapp_template_select</field>
-        <field name="category">whatsapp</field>
-        <field name="template">Select the most appropriate WhatsApp template for this lead.
-
-Lead stage: {stage}
-Last interaction: {last_interaction}
-Customer profile: {profile}
-
-Available templates: {available_templates}
-
-Respond with the template name and brief justification.</field>
-        <field name="is_active" eval="True"/>
-    </record>
-
     <!-- Lead Recovery: generate personalized WhatsApp message -->
     <record id="prompt_lead_recovery_message" model="ai.prompt">
         <field name="name">Lead Recovery Message</field>
