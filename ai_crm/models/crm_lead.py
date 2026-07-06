@@ -46,7 +46,7 @@ class CrmLead(models.Model):
     def _trigger_ai_analysis(self):
         """Queue AI analysis for newly created leads via the agent service."""
         self.ensure_one()
-        if self._context.get("ai_no_analyze"):
+        if self.env.context.get("ai_no_analyze"):
             return
         try:
             self.env["ai.crm.agent.service"].analyze_lead(self)

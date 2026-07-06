@@ -1,7 +1,7 @@
 def post_init_hook(env):
     if env.ref('ai_whatsapp.user_whatsapp_bot', raise_if_not_found=False):
         return
-    partner = env['res.partner'].create({
+    partner = env['res.partner'].with_context(ai_no_analyze=True).create({
         'name': 'AI WhatsApp Bot',
         'email': 'ai-whatsapp-bot@localhost',
     })

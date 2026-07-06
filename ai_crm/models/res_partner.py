@@ -42,7 +42,7 @@ class ResPartner(models.Model):
             auto_analyze = self.env["ir.config_parameter"].sudo().get_param(
                 "ai_crm.auto_analyze_new_partner", default="True"
             )
-            if auto_analyze == "True" and not self._context.get("ai_no_analyze"):
+            if auto_analyze == "True" and not self.env.context.get("ai_no_analyze"):
                 self.env["ai.crm.contact.intelligence.service"].sudo().analyze(partner)
         except Exception as e:
             _logger.warning("AI analysis failed for partner %s: %s", partner.name, e)
