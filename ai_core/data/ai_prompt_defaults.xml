@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="prompt_contact_classify" model="ai.prompt">
+        <field name="name">Contact Classification</field>
+        <field name="technical_name">contact_classify</field>
+        <field name="category">contact_intelligence</field>
+        <field name="template">Analizá el siguiente contacto y determiná si es una persona o una empresa, evaluá su intención de compra según el historial de ventas y las notas del contacto, y proporcioná información útil.
+
+Datos del contacto:
+Nombre: {partner_name}
+Email: {email}
+Teléfono: {phone}
+Sitio web: {website}
+País: {country}
+
+Notas del contacto:
+{partner_notes}
+
+Historial de ventas:
+{sales_history}
+
+Con TODA esta información, clasificá al contacto y evaluá su potencial de compra.
+
+Respondé EXACTAMENTE con este formato (una línea por campo):
+CLASSIFICATION: PERSON o COMPANY
+INTEREST_LEVEL: HIGH, MEDIUM o LOW
+INTEREST_REASON: Explicación breve de 1 o 2 oraciones
+SALES_INSIGHT: Observación clave sobre sus compras o None</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_contact_enrich" model="ai.prompt">
+        <field name="name">Contact Enrichment</field>
+        <field name="technical_name">contact_enrich</field>
+        <field name="category">contact_intelligence</field>
+        <field name="template">Según la siguiente información sobre un contacto, sugerí datos adicionales que puedan ser útiles.
+
+Nombre: {partner_name}
+Sitio web: {website}
+Teléfono: {phone}
+Información conocida: {known_info}
+
+Historial de ventas:
+{sales_history}
+
+Respondé con el siguiente formato (una línea por campo):
+INDUSTRY: [nombre del rubro o sector]
+COMPANY_SIZE: [pequeña/mediana/grande o rango de empleados]
+WEBSITE: [url si se conoce o N/A]
+INTEREST: [HIGH/MEDIUM/LOW]
+SALES_NOTES: [observación clave sobre su historial de compras]</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_crm_summarize" model="ai.prompt">
+        <field name="name">CRM Summary</field>
+        <field name="technical_name">crm_summarize</field>
+        <field name="category">crm</field>
+        <field name="template">Resumí la actividad reciente de esta oportunidad en CRM.
+
+Oportunidad: {lead_name}
+Cliente: {partner_name}
+
+Mensajes recientes:
+{messages}
+
+Notas internas:
+{notes}
+
+Actividades recientes:
+{activities}
+
+Historial de ventas:
+{sales_history}
+
+Notas del contacto:
+{partner_notes}
+
+WhatsApp:
+{whatsapp}
+
+Generá un resumen conciso y detectá la intención de compra (HIGH/MEDIUM/LOW).</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_crm_stage_change" model="ai.prompt">
+        <field name="name">CRM Stage Change Decision</field>
+        <field name="technical_name">crm_stage_change</field>
+        <field name="category">crm</field>
+        <field name="template">Dado el contexto actual de esta oportunidad en CRM, determiná la etapa siguiente apropiada.
+
+Etapa actual: {current_stage}
+Etapas disponibles: {available_stages}
+Interacciones recientes: {interactions}
+Intención de compra: {purchase_intent}
+Historial de ventas: {sales_history}
+Notas del contacto: {partner_notes}
+WhatsApp:
+{whatsapp}
+
+Respondé con:
+STAGE: [nombre_de_etapa]
+Confidence: [0-100]
+Reason: [explicación en español]</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_memory_update" model="ai.prompt">
+        <field name="name">Memory Update</field>
+        <field name="technical_name">memory_update</field>
+        <field name="category">memory</field>
+        <field name="template">Actualizá la memoria del contacto {partner_name}.
+
+Resumen actual: {current_summary}
+Datos clave actuales: {current_key_facts}
+Nueva interacción: {new_interaction}
+
+Generá:
+1. Resumen actualizado (2 o 3 oraciones)
+2. Datos clave extraídos de la nueva interacción
+3. Cambios en el estado de la relación con el contacto</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_whatsapp_template" model="ai.prompt">
+        <field name="name">WhatsApp Template Selector</field>
+        <field name="technical_name">whatsapp_template_select</field>
+        <field name="category">whatsapp</field>
+        <field name="template">Select the most appropriate WhatsApp template for this lead.
+
+Lead stage: {stage}
+Last interaction: {last_interaction}
+Customer profile: {profile}
+
+Available templates: {available_templates}
+
+Respond with the template name and brief justification.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_governance_check" model="ai.prompt">
+        <field name="name">Governance Check</field>
+        <field name="technical_name">governance_check</field>
+        <field name="category">general</field>
+        <field name="template">Validate whether action '{action}' is allowed for agent '{agent_name}' on record type '{record_type}'.
+
+Agent permissions: {permissions}
+
+Respond with: ALLOWED or DENIED.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+</odoo>

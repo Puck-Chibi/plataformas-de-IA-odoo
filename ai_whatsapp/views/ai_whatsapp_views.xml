@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Templates -->
+    <record id="view_ai_whatsapp_template_tree" model="ir.ui.view">
+        <field name="name">ai.whatsapp.template.tree</field>
+        <field name="model">ai.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="stage_id"/>
+                <field name="category"/>
+                <field name="language"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_whatsapp_template_form" model="ir.ui.view">
+        <field name="name">ai.whatsapp.template.form</field>
+        <field name="model">ai.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="technical_name"/>
+                            <field name="category"/>
+                        </group>
+                        <group>
+                            <field name="stage_id"/>
+                            <field name="language"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                    <group string="Message Body">
+                        <field name="template_body" nolabel="1"
+                               placeholder="Use {partner_name}, {lead_name}, {user_name}, {company_name}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_whatsapp_template_search" model="ir.ui.view">
+        <field name="name">ai.whatsapp.template.search</field>
+        <field name="model">ai.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="stage_id"/>
+                <field name="category"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_whatsapp_template" model="ir.actions.act_window">
+        <field name="name">WhatsApp Templates</field>
+        <field name="res_model">ai.whatsapp.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ai_whatsapp_template_search"/>
+    </record>
+
+    <!-- Conversations -->
+    <record id="view_ai_whatsapp_conversation_tree" model="ir.ui.view">
+        <field name="name">ai.whatsapp.conversation.tree</field>
+        <field name="model">ai.whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="phone_number"/>
+                <field name="last_message_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_whatsapp_conversation_form" model="ir.ui.view">
+        <field name="name">ai.whatsapp.conversation.form</field>
+        <field name="model">ai.whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="lead_id"/>
+                        </group>
+                        <group>
+                            <field name="phone_number"/>
+                            <field name="wa_phone_number"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <group string="Messages">
+                        <field name="message_ids" nolabel="1">
+                            <list>
+                                <field name="message_date"/>
+                                <field name="direction" widget="badge"/>
+                                <field name="content"/>
+                                <field name="sync_status" widget="badge"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_whatsapp_conversation_search" model="ir.ui.view">
+        <field name="name">ai.whatsapp.conversation.search</field>
+        <field name="model">ai.whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_whatsapp_conversation" model="ir.actions.act_window">
+        <field name="name">WhatsApp Conversations</field>
+        <field name="res_model">ai.whatsapp.conversation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ai_whatsapp_conversation_search"/>
+    </record>
+
+    <!-- Messages -->
+    <record id="view_ai_whatsapp_message_tree" model="ir.ui.view">
+        <field name="name">ai.whatsapp.message.tree</field>
+        <field name="model">ai.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="message_date"/>
+                <field name="direction" widget="badge"/>
+                <field name="conversation_id"/>
+                <field name="content"/>
+                <field name="sync_status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ai_whatsapp_message" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">ai.whatsapp.message</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Inherit Lead Form: add WhatsApp section -->
+    <record id="view_crm_lead_form_whatsapp" model="ir.ui.view">
+        <field name="name">crm.lead.form.whatsapp</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="WhatsApp" name="whatsapp">
+                    <group>
+                        <field name="wa_conversation_id"/>
+                    </group>
+                    <field name="wa_conversation_id" nolabel="1">
+                        <list>
+                            <field name="message_ids" nolabel="1">
+                                <list>
+                                    <field name="message_date"/>
+                                    <field name="direction" widget="badge"/>
+                                    <field name="content"/>
+                                    <field name="sync_status" widget="badge"/>
+                                </list>
+                            </field>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

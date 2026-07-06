@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ai_crm_root"
+              name="AI CRM"
+              parent="ai_core.menu_ai_core_root"
+              sequence="15"
+              groups="ai_core.group_ai_user"/>
+
+
+</odoo>

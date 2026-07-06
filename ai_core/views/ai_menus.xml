@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ai_core_root"
+              name="AI Core"
+              sequence="90"
+              groups="group_ai_user"/>
+
+    <menuitem id="menu_ai_core_config"
+              name="Configuration"
+              parent="menu_ai_core_root"
+              sequence="10"
+              groups="group_ai_admin"/>
+
+    <menuitem id="menu_ai_core_agents"
+              name="Agents"
+              parent="menu_ai_core_config"
+              action="action_ai_agent"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_core_providers"
+              name="Providers"
+              parent="menu_ai_core_config"
+              action="action_ai_provider"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_core_prompts"
+              name="Prompts"
+              parent="menu_ai_core_config"
+              action="action_ai_prompt"
+              sequence="30"/>
+
+    <menuitem id="menu_ai_core_permissions"
+              name="Permissions"
+              parent="menu_ai_core_config"
+              action="action_ai_agent_permission"
+              sequence="40"/>
+
+    <menuitem id="menu_ai_core_monitoring"
+              name="Monitoring"
+              parent="menu_ai_core_root"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_core_executions"
+              name="Execution Log"
+              parent="menu_ai_core_monitoring"
+              action="action_ai_execution"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_core_provider_logs"
+              name="Token Usage"
+              parent="menu_ai_core_monitoring"
+              action="action_ai_provider_log"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_core_memory"
+              name="Agent Memory"
+              parent="menu_ai_core_root"
+              action="action_ai_memory"
+              sequence="30"/>
+</odoo>

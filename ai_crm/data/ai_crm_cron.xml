@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_ai_crm_agent_batch" model="ir.cron">
+        <field name="name">AI CRM Agent — Batch Lead Analysis</field>
+        <field name="model_id" ref="model_ai_crm_agent_service"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_batch_analysis()</field>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+        <field name="active">False</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="priority">5</field>
+    </record>
+
+    <record id="cron_ai_contact_intelligence_batch" model="ir.cron">
+        <field name="name">AI Contact Intelligence — Batch Partner Analysis</field>
+        <field name="model_id" ref="model_ai_crm_contact_intelligence_service"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_batch_analysis()</field>
+        <field name="interval_number">24</field>
+        <field name="interval_type">hours</field>
+        <field name="active">False</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="priority">10</field>
+    </record>
+
+    <record id="cron_ai_batch_lead_creation" model="ir.cron">
+        <field name="name">AI Batch Lead — Create From Sales History</field>
+        <field name="model_id" ref="model_ai_crm_batch_lead_service"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_batch_lead_creation()</field>
+        <field name="interval_number">24</field>
+        <field name="interval_type">hours</field>
+        <field name="active">False</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="priority">5</field>
+    </record>
+</odoo>

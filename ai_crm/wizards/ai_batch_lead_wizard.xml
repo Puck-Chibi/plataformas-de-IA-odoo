@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_batch_lead_wizard" model="ir.ui.view">
+        <field name="name">AI Batch Lead Wizard</field>
+        <field name="model">ai.batch.lead.wizard</field>
+        <field name="arch" type="xml">
+            <form string="AI Batch Lead Creator">
+                <group invisible="state == 'done'">
+                    <group>
+                        <field name="limit_partners"/>
+                        <field name="partner_ids" widget="many2many_tags"
+                               options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group invisible="state == 'choose'">
+                    <field name="result_summary" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_process" string="Process Contacts"
+                            type="object" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button special="cancel" string="Close"
+                            invisible="state == 'choose'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_batch_lead_wizard" model="ir.actions.act_window">
+        <field name="name">AI Batch Lead Creator</field>
+        <field name="res_model">ai.batch.lead.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_ai_batch_lead"
+              name="Batch Lead Creator"
+              parent="menu_ai_crm_root"
+              action="action_ai_batch_lead_wizard"
+              sequence="20"
+              groups="ai_core.group_ai_admin"/>
+</odoo>

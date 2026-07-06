@@ -1,0 +1,10 @@
+# AI Agents for Odoo — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# LLM Providers
+openai>=1.0.0
+google-generativeai>=0.8.0
+httpx>=0.27.0
+
+# WhatsApp Provider
+requests>=2.31.0

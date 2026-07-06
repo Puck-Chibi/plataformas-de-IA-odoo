@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Partner Form -->
+    <record id="view_partner_form_ai" model="ir.ui.view">
+        <field name="name">res.partner.form.ai</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="inside">
+                <group string="AI Analysis" name="ai">
+                    <field name="ai_classification"/>
+                    <field name="ai_interest_level"/>
+                    <field name="ai_analyzed"/>
+                    <field name="ai_analysis_date"/>
+                    <button name="action_ai_analyze" type="object"
+                            string="Analyze with AI"
+                            class="btn-secondary"
+                            invisible="ai_analyzed"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Lead Form -->
+    <record id="view_crm_lead_form_ai" model="ir.ui.view">
+        <field name="name">crm.lead.form.ai</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_ai_analyze" type="object"
+                        class="oe_stat_button" icon="fa-magic">
+                    <div>AI Analyze</div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Analysis" name="ai_analysis">
+                    <group>
+                        <group>
+                            <field name="ai_purchase_intent"/>
+                            <field name="ai_last_analysis_date"/>
+                        </group>
+                    </group>
+                    <group string="Last Summary">
+                        <field name="ai_last_summary" nolabel="1"/>
+                    </group>
+                    <group string="Sales History" name="ai_sales_history">
+                        <field name="ai_sales_history" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

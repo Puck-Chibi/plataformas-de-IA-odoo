@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_crm_service_user,ai.crm.contact.intelligence.service.user,model_ai_crm_contact_intelligence_service,ai_core.group_ai_user,1,0,0,0
+access_ai_crm_service_admin,ai.crm.contact.intelligence.service.admin,model_ai_crm_contact_intelligence_service,ai_core.group_ai_admin,1,1,1,1
+access_ai_crm_agent_service_user,ai.crm.agent.service.user,model_ai_crm_agent_service,ai_core.group_ai_user,1,0,0,0
+access_ai_crm_agent_service_admin,ai.crm.agent.service.admin,model_ai_crm_agent_service,ai_core.group_ai_admin,1,1,1,1
+access_res_partner_ai_fields_user,res.partner.ai.fields.user,base.model_res_partner,ai_core.group_ai_user,1,0,0,0
+access_res_partner_ai_fields_admin,res.partner.ai.fields.admin,base.model_res_partner,ai_core.group_ai_admin,1,1,1,1
+access_crm_lead_ai_fields_user,crm.lead.ai.fields.user,crm.model_crm_lead,ai_core.group_ai_user,1,0,0,0
+access_crm_lead_ai_fields_admin,crm.lead.ai.fields.admin,crm.model_crm_lead,ai_core.group_ai_admin,1,1,1,1
+access_ai_crm_sales_history_service_user,ai.crm.sales.history.service.user,model_ai_crm_sales_history_service,ai_core.group_ai_user,1,0,0,0
+access_ai_crm_sales_history_service_admin,ai.crm.sales.history.service.admin,model_ai_crm_sales_history_service,ai_core.group_ai_admin,1,1,1,1
+access_ai_batch_lead_wizard_user,ai.batch.lead.wizard.user,model_ai_batch_lead_wizard,ai_core.group_ai_user,1,1,1,0
+access_ai_batch_lead_wizard_admin,ai.batch.lead.wizard.admin,model_ai_batch_lead_wizard,ai_core.group_ai_admin,1,1,1,1

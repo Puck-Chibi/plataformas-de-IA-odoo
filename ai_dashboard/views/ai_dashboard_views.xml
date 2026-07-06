@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Graph views for execution and token data -->
+    <record id="view_ai_execution_graph" model="ir.ui.view">
+        <field name="name">ai.execution.graph</field>
+        <field name="model">ai.execution</field>
+        <field name="arch" type="xml">
+            <graph string="Executions over Time" type="bar">
+                <field name="create_date" type="row" interval="day"/>
+                <field name="agent_id" type="row"/>
+                <field name="confidence" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ai_provider_log_graph" model="ir.ui.view">
+        <field name="name">ai.provider.log.graph</field>
+        <field name="model">ai.provider.log</field>
+        <field name="arch" type="xml">
+            <graph string="Token Usage by Provider" type="bar">
+                <field name="provider_id" type="row"/>
+                <field name="total_tokens" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ai_provider_log_graph_cost" model="ir.ui.view">
+        <field name="name">ai.provider.log.cost.graph</field>
+        <field name="model">ai.provider.log</field>
+        <field name="arch" type="xml">
+            <graph string="Cost by Provider" type="pie">
+                <field name="provider_id" type="row"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ai_execution_graph_actions" model="ir.ui.view">
+        <field name="name">ai.execution.graph.actions</field>
+        <field name="model">ai.execution</field>
+        <field name="arch" type="xml">
+            <graph string="Actions by Type" type="bar">
+                <field name="action" type="row"/>
+                <field name="agent_id" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dashboard form view -->
+    <record id="view_ai_dashboard_form" model="ir.ui.view">
+        <field name="name">ai.dashboard.form</field>
+        <field name="model">ai.dashboard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object"
+                            string="Refresh" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(ai_core.action_ai_execution)d" type="action"
+                                class="oe_stat_button" icon="fa-history">
+                            <div>Execution Log</div>
+                        </button>
+                        <button name="%(ai_core.action_ai_provider_log)d" type="action"
+                                class="oe_stat_button" icon="fa-bar-chart">
+                            <div>Token Usage</div>
+                        </button>
+                    </div>
+
+                    <group string="Agents">
+                        <group>
+                            <field name="total_agents" class="o_stat_text"/>
+                            <field name="total_active_agents"/>
+                        </group>
+                    </group>
+
+                    <group string="Executions Today">
+                        <group>
+                            <field name="today_executions"/>
+                            <field name="today_successful"/>
+                        </group>
+                        <group>
+                            <field name="today_failed"/>
+                            <field name="avg_confidence" widget="progressbar"/>
+                        </group>
+                    </group>
+
+                    <group string="Usage Today">
+                        <group>
+                            <field name="today_tokens_in"/>
+                            <field name="today_tokens_out"/>
+                        </group>
+                        <group>
+                            <field name="today_total_tokens"/>
+                            <field name="today_cost" widget="monetary"/>
+                        </group>
+                    </group>
+
+                    <group string="Totals">
+                        <group>
+                            <field name="total_executions"/>
+                            <field name="total_errors"/>
+                        </group>
+                        <group>
+                            <field name="total_cost" widget="monetary"/>
+                        </group>
+                    </group>
+
+                    <group string="CRM &amp; WhatsApp" name="crm_wa">
+                        <group>
+                            <field name="total_leads_created"/>
+                            <field name="high_intent_leads"/>
+                        </group>
+                        <group>
+                            <field name="wa_conversations"/>
+                            <field name="wa_messages_sent"/>
+                        </group>
+                    </group>
+
+                    <group string="Provider Breakdown">
+                        <field name="provider_summary" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Dashboard action -->
+    <record id="action_ai_dashboard" model="ir.actions.act_window">
+        <field name="name">AI Dashboard</field>
+        <field name="res_model">ai.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ai_dashboard_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Refresh: re-opens with fresh computed data -->
+    <record id="action_ai_dashboard_refresh" model="ir.actions.act_window">
+        <field name="name">Refresh Dashboard</field>
+        <field name="res_model">ai.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ai_dashboard_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Graph action views -->
+    <record id="action_ai_execution_graph" model="ir.actions.act_window">
+        <field name="name">Execution Timeline</field>
+        <field name="res_model">ai.execution</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_ai_execution_graph"/>
+    </record>
+
+    <record id="action_ai_provider_log_graph" model="ir.actions.act_window">
+        <field name="name">Tokens by Provider</field>
+        <field name="res_model">ai.provider.log</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_ai_provider_log_graph"/>
+    </record>
+
+    <record id="action_ai_provider_log_graph_cost" model="ir.actions.act_window">
+        <field name="name">Cost by Provider</field>
+        <field name="res_model">ai.provider.log</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_ai_provider_log_graph_cost"/>
+    </record>
+
+    <record id="action_ai_execution_graph_actions" model="ir.actions.act_window">
+        <field name="name">Actions by Type</field>
+        <field name="res_model">ai.execution</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_ai_execution_graph_actions"/>
+    </record>
+</odoo>

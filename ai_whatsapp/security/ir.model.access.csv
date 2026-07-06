@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_whatsapp_template_user,ai.whatsapp.template.user,model_ai_whatsapp_template,ai_core.group_ai_user,1,0,0,0
+access_ai_whatsapp_template_admin,ai.whatsapp.template.admin,model_ai_whatsapp_template,ai_core.group_ai_admin,1,1,1,1
+access_ai_whatsapp_conversation_user,ai.whatsapp.conversation.user,model_ai_whatsapp_conversation,ai_core.group_ai_user,1,0,0,0
+access_ai_whatsapp_conversation_admin,ai.whatsapp.conversation.admin,model_ai_whatsapp_conversation,ai_core.group_ai_admin,1,1,1,1
+access_ai_whatsapp_message_user,ai.whatsapp.message.user,model_ai_whatsapp_message,ai_core.group_ai_user,1,0,0,0
+access_ai_whatsapp_message_admin,ai.whatsapp.message.admin,model_ai_whatsapp_message,ai_core.group_ai_admin,1,1,1,1
+access_ai_whatsapp_service_user,ai.whatsapp.service.user,model_ai_whatsapp_service,ai_core.group_ai_user,1,0,0,0
+access_ai_whatsapp_service_admin,ai.whatsapp.service.admin,model_ai_whatsapp_service,ai_core.group_ai_admin,1,1,1,1
+access_crm_lead_wa_fields_user,crm.lead.wa.fields.user,crm.model_crm_lead,ai_core.group_ai_user,1,0,0,0
+access_crm_lead_wa_fields_admin,crm.lead.wa.fields.admin,crm.model_crm_lead,ai_core.group_ai_admin,1,1,1,1
+access_ai_lead_recovery_wizard_user,ai.lead.recovery.wizard.user,model_ai_lead_recovery_wizard,ai_core.group_ai_user,1,0,0,0
+access_ai_lead_recovery_wizard_admin,ai.lead.recovery.wizard.admin,model_ai_lead_recovery_wizard,ai_core.group_ai_admin,1,1,1,1
+access_ai_lead_recovery_wizard_line_user,ai.lead.recovery.wizard.line.user,model_ai_lead_recovery_wizard_line,ai_core.group_ai_user,1,0,0,0
+access_ai_lead_recovery_wizard_line_admin,ai.lead.recovery.wizard.line.admin,model_ai_lead_recovery_wizard_line,ai_core.group_ai_admin,1,1,1,1

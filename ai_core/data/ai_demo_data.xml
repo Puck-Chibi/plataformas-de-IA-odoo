@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- AI Providers -->
+    <record id="provider_ollama_demo" model="ai.provider">
+        <field name="name">Ollama Local</field>
+        <field name="technical_name">ollama</field>
+        <field name="provider_type">ollama</field>
+        <field name="default_model">llama3</field>
+        <field name="api_url">http://localhost:11434</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="provider_openai_demo" model="ai.provider">
+        <field name="name">OpenAI</field>
+        <field name="technical_name">openai</field>
+        <field name="provider_type">openai</field>
+        <field name="default_model">gpt-4o</field>
+        <field name="is_active" eval="False"/>
+    </record>
+
+    <record id="provider_gemini_demo" model="ai.provider">
+        <field name="name">Google Gemini</field>
+        <field name="technical_name">gemini</field>
+        <field name="provider_type">gemini</field>
+        <field name="default_model">gemini-2.0-flash</field>
+        <field name="is_active" eval="False"/>
+    </record>
+
+    <record id="provider_claude_demo" model="ai.provider">
+        <field name="name">Anthropic Claude</field>
+        <field name="technical_name">claude</field>
+        <field name="provider_type">claude</field>
+        <field name="default_model">claude-3-5-sonnet-20241022</field>
+        <field name="is_active" eval="False"/>
+    </record>
+
+    <!-- CRM Agent -->
+    <record id="agent_crm_demo" model="ai.agent">
+        <field name="name">CRM Agent</field>
+        <field name="technical_name">crm_agent</field>
+        <field name="description">Automates CRM lead management, stage changes, and customer follow-up.</field>
+        <field name="provider_id" ref="provider_ollama_demo"/>
+        <field name="model">llama3</field>
+        <field name="temperature">0.3</field>
+        <field name="max_tokens">2000</field>
+        <field name="system_prompt">Sos un asistente de CRM que ayuda a gestionar oportunidades en Odoo. Sé conciso y basado en datos. Respondé siempre en español latinoamericano.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Contact Intelligence Agent -->
+    <record id="agent_contact_demo" model="ai.agent">
+        <field name="name">Contact Intelligence Agent</field>
+        <field name="technical_name">contact_intelligence_agent</field>
+        <field name="description">Analyzes new contacts, classifies persons vs companies, enriches data.</field>
+        <field name="provider_id" ref="provider_ollama_demo"/>
+        <field name="model">llama3</field>
+        <field name="temperature">0.2</field>
+        <field name="max_tokens">1500</field>
+        <field name="system_prompt">Sos un asistente de inteligencia de contactos. Clasificá contactos, enriquecé datos y detectá intención de compra. Respondé siempre en español latinoamericano.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Memory Agent -->
+    <record id="agent_memory_demo" model="ai.agent">
+        <field name="name">Memory Agent</field>
+        <field name="technical_name">memory_agent</field>
+        <field name="description">Maintains persistent context per customer across interactions.</field>
+        <field name="provider_id" ref="provider_ollama_demo"/>
+        <field name="model">llama3</field>
+        <field name="temperature">0.2</field>
+        <field name="max_tokens">1000</field>
+        <field name="system_prompt">Sos un agente de memoria. Mantené contexto persistente por cliente a través de interacciones. Respondé siempre en español latinoamericano.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Permissions for CRM Agent -->
+    <record id="perm_crm_create_opportunity" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">create_opportunity</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_change_stage" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">change_stage</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_create_activity" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">create_activity</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_create_quotation" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">create_quotation</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_send_whatsapp" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">send_whatsapp</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_send_email" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">send_email</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_read_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">read_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_crm_write_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">write_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <!-- Explicitly blocked -->
+    <record id="perm_crm_confirm_sale" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">confirm_sale</field>
+        <field name="allowed" eval="False"/>
+    </record>
+    <record id="perm_crm_create_invoice" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">create_invoice</field>
+        <field name="allowed" eval="False"/>
+    </record>
+    <record id="perm_crm_modify_price" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_crm_demo"/>
+        <field name="action">modify_price</field>
+        <field name="allowed" eval="False"/>
+    </record>
+
+    <!-- Permissions for Contact Intelligence Agent -->
+    <record id="perm_contact_read_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_contact_demo"/>
+        <field name="action">read_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_contact_write_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_contact_demo"/>
+        <field name="action">write_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_contact_create_opportunity" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_contact_demo"/>
+        <field name="action">create_opportunity</field>
+        <field name="allowed" eval="True"/>
+    </record>
+
+    <!-- Permissions for Memory Agent -->
+    <record id="perm_memory_read_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_memory_demo"/>
+        <field name="action">read_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+    <record id="perm_memory_write_partner" model="ai.agent.permission">
+        <field name="agent_id" ref="agent_memory_demo"/>
+        <field name="action">write_partner</field>
+        <field name="allowed" eval="True"/>
+    </record>
+
+    <!-- Default config parameters -->
+    <record id="config_crm_agent" model="ir.config_parameter">
+        <field name="key">ai_crm.crm_agent_id</field>
+        <field name="value" ref="agent_crm_demo"/>
+    </record>
+    <record id="config_contact_agent" model="ir.config_parameter">
+        <field name="key">ai_crm.contact_agent_id</field>
+        <field name="value" ref="agent_contact_demo"/>
+    </record>
+    <record id="config_interest_threshold" model="ir.config_parameter">
+        <field name="key">ai_crm.interest_threshold</field>
+        <field name="value">MEDIUM</field>
+    </record>
+</odoo>

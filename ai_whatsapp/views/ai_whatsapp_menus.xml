@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ai_whatsapp_root"
+              name="AI WhatsApp"
+              parent="ai_core.menu_ai_core_root"
+              sequence="20"
+              groups="ai_core.group_ai_user"/>
+
+    <menuitem id="menu_ai_whatsapp_templates"
+              name="Templates"
+              parent="menu_ai_whatsapp_root"
+              action="action_ai_whatsapp_template"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_whatsapp_conversations"
+              name="Conversations"
+              parent="menu_ai_whatsapp_root"
+              action="action_ai_whatsapp_conversation"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_whatsapp_messages"
+              name="Messages"
+              parent="menu_ai_whatsapp_root"
+              action="action_ai_whatsapp_message"
+              sequence="30"/>
+</odoo>

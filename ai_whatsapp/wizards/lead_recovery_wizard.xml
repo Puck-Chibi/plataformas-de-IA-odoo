@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_lead_recovery_wizard" model="ir.ui.view">
+        <field name="name">AI Lead Recovery Wizard</field>
+        <field name="model">ai.lead.recovery.wizard</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Lead Recovery">
+                <group invisible="state != 'choose'">
+                    <group>
+                        <field name="stage_ids" widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Leave empty to auto-detect (No Respondio / Perdido)"/>
+                        <field name="limit_partners"/>
+                    </group>
+                </group>
+                <group invisible="state != 'preview'">
+                    <field name="line_ids" nolabel="1">
+                        <list>
+                            <field name="send" widget="boolean_toggle"/>
+                            <field name="partner_name"/>
+                            <field name="phone"/>
+                            <field name="current_stage"/>
+                            <field name="generated_message"/>
+                        </list>
+                    </field>
+                </group>
+                <group invisible="state != 'done'">
+                    <field name="result_summary" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate &amp; Preview"
+                            type="object" class="btn-primary"
+                            invisible="state != 'choose'"/>
+                    <button name="action_send_selected" string="Send Selected"
+                            type="object" class="btn-primary"
+                            invisible="state != 'preview'"/>
+                    <button special="cancel" string="Close"
+                            invisible="state == 'choose'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_lead_recovery_wizard" model="ir.actions.act_window">
+        <field name="name">WhatsApp Lead Recovery</field>
+        <field name="res_model">ai.lead.recovery.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_ai_lead_recovery"
+              name="Lead Recovery"
+              parent="menu_ai_whatsapp_root"
+              action="action_ai_lead_recovery_wizard"
+              sequence="40"
+              groups="ai_core.group_ai_admin"/>
+</odoo>

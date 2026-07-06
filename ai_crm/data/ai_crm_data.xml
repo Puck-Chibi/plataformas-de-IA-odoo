@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CRM-specific prompts (owned by ai_crm module) -->
+
+    <record id="prompt_crm_intent_analysis" model="ai.prompt">
+        <field name="name">Análisis de Intención de Compra</field>
+        <field name="technical_name">crm_intent_analysis</field>
+        <field name="category">crm</field>
+        <field name="template">Analizá la intención de compra de esta oportunidad en CRM.
+
+Oportunidad: {lead_name}
+Etapa actual: {stage}
+Mensajes recientes: {messages}
+Actividades recientes: {activities}
+Historial de ventas: {sales_history}
+Notas del contacto: {partner_notes}
+WhatsApp: {whatsapp}
+
+Respondé con exactamente una línea por campo:
+INTENT: HIGH|MEDIUM|LOW
+CONFIDENCE: 0-100
+REASON: explicación breve en español</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_crm_quotation_context" model="ai.prompt">
+        <field name="name">Contexto de Cotización</field>
+        <field name="technical_name">crm_quotation_context</field>
+        <field name="category">crm</field>
+        <field name="template">Generá un resumen de lo que necesita esta oportunidad para fines de cotización.
+
+Oportunidad: {lead_name}
+Cliente: {partner_name}
+Etapa: {stage}
+Comunicaciones recientes: {messages}
+Notas del contacto: {partner_notes}
+WhatsApp: {whatsapp}
+
+Información requerida:
+- Productos o servicios que probablemente necesita
+- Nivel de urgencia
+- Requisitos especiales mencionados</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_lead_team_classifier" model="ai.prompt">
+        <field name="name">Clasificador de Equipo</field>
+        <field name="technical_name">lead_team_classifier</field>
+        <field name="category">crm</field>
+        <field name="template">Analizá el historial de ventas de este contacto y determiná qué equipo(s) de CRM debe hacer seguimiento.
+
+Contacto: {partner_name}
+Tipo: {partner_type}
+Email: {email}
+Teléfono: {phone}
+País: {country}
+Industria: {industry}
+Notas del contacto: {partner_notes}
+
+Historial de Ventas:
+{sales_history}
+
+Equipos disponibles:
+- VENTAS: Ventas individuales de biodigestores, kits de instalación, mantenimiento y reparaciones
+- VENTAS_FABRICA: Ventas al por mayor a distribuidores (corralones/ferreterías), ventas al por mayor de tanques y/o biodigestores
+
+Respondé con exactamente una línea:
+TEAM: VENTAS|VENTAS_FABRICA|AMBOS
+CONFIDENCE: 0-100
+REASON: Explicación breve en español</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_lead_initial_stage" model="ai.prompt">
+        <field name="name">Etapa Inicial de Oportunidad</field>
+        <field name="technical_name">lead_initial_stage</field>
+        <field name="category">crm</field>
+        <field name="template">Para una oportunidad en CRM creada a partir del historial de ventas de un contacto, determiná la etapa inicial apropiada.
+
+Contacto: {partner_name}
+Equipo: {team_name}
+Etapas disponibles: {available_stages}
+
+Historial de Ventas:
+{sales_history}
+
+Elegí la etapa que mejor coincida con la actualidad y el tipo de compras anteriores del contacto.
+Respondé con exactamente:
+STAGE: [nombre de etapa de la lista disponible]
+CONFIDENCE: 0-100
+REASON: Explicación breve en español</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_contact_duplicate_check" model="ai.prompt">
+        <field name="name">Verificación de Duplicados</field>
+        <field name="technical_name">contact_duplicate_check</field>
+        <field name="category">contact_intelligence</field>
+        <field name="template">Verificá si este nuevo contacto podría ser un duplicado.
+
+Nuevo Contacto: {partner_name}
+Email: {email}
+Teléfono: {phone}
+Sitio web: {website}
+
+Posibles duplicados encontrados:
+{potential_duplicates}
+
+¿Alguno de estos es probablemente la misma entidad? Respondé con SÍ o NO como primera palabra, luego explicá por qué en la siguiente línea.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_crm_whatsapp_analysis" model="ai.prompt">
+        <field name="name">Análisis de Conversación WhatsApp</field>
+        <field name="technical_name">crm_whatsapp_analysis</field>
+        <field name="category">crm</field>
+        <field name="template">Analizá la siguiente conversación de WhatsApp con un cliente y extraé información útil para CRM.
+
+Oportunidad: {lead_name}
+Contacto: {partner_name}
+
+Conversación:
+{wa_conversation}
+
+Generá un análisis con:
+- Resumen de la conversación
+- Productos o servicios mencionados
+- Objeciones o dudas del cliente
+- Próximos pasos recomendados
+- Nivel de interés estimado (HIGH/MEDIUM/LOW)</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="prompt_crm_whatsapp_reply" model="ai.prompt">
+        <field name="name">Respuesta Automática WhatsApp</field>
+        <field name="technical_name">crm_whatsapp_reply</field>
+        <field name="category">crm</field>
+        <field name="template">Generá una respuesta breve y profesional para un mensaje de WhatsApp recibido de un cliente.
+
+Oportunidad: {lead_name}
+Contacto: {partner_name}
+Intención de compra: {purchase_intent}
+
+Último mensaje del cliente:
+{last_message}
+
+Respondé con un texto cordial y profesional en español latinoamericano, de no más de 3 oraciones. No uses placeholders ni etiquetas.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+</odoo>

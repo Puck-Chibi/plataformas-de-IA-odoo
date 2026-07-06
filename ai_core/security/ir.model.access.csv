@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_agent_user,ai.agent.user,model_ai_agent,group_ai_user,1,0,0,0
+access_ai_agent_admin,ai.agent.admin,model_ai_agent,group_ai_admin,1,1,1,1
+access_ai_provider_user,ai.provider.user,model_ai_provider,group_ai_user,1,0,0,0
+access_ai_provider_admin,ai.provider.admin,model_ai_provider,group_ai_admin,1,1,1,1
+access_ai_agent_permission_user,ai.agent.permission.user,model_ai_agent_permission,group_ai_user,1,0,0,0
+access_ai_agent_permission_admin,ai.agent.permission.admin,model_ai_agent_permission,group_ai_admin,1,1,1,1
+access_ai_prompt_user,ai.prompt.user,model_ai_prompt,group_ai_user,1,0,0,0
+access_ai_prompt_admin,ai.prompt.admin,model_ai_prompt,group_ai_admin,1,1,1,1
+access_ai_execution_user,ai.execution.user,model_ai_execution,group_ai_user,1,0,0,0
+access_ai_execution_admin,ai.execution.admin,model_ai_execution,group_ai_admin,1,1,1,1
+access_ai_provider_log_user,ai.provider.log.user,model_ai_provider_log,group_ai_user,1,0,0,0
+access_ai_provider_log_admin,ai.provider.log.admin,model_ai_provider_log,group_ai_admin,1,1,1,1
+access_ai_memory_user,ai.memory.user,model_ai_memory,group_ai_user,1,0,0,0
+access_ai_memory_admin,ai.memory.admin,model_ai_memory,group_ai_admin,1,1,1,1

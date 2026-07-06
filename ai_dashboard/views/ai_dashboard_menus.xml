@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ai_dashboard_root"
+              name="AI Dashboard"
+              parent="ai_core.menu_ai_core_root"
+              sequence="5"
+              action="action_ai_dashboard"
+              groups="ai_core.group_ai_user"/>
+
+    <menuitem id="menu_ai_dashboard_charts"
+              name="Charts"
+              parent="menu_ai_dashboard_root"
+              sequence="10"
+              groups="ai_core.group_ai_user"/>
+
+    <menuitem id="menu_ai_dashboard_chart_executions"
+              name="Execution Timeline"
+              parent="menu_ai_dashboard_charts"
+              action="action_ai_execution_graph"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_dashboard_chart_tokens"
+              name="Tokens by Provider"
+              parent="menu_ai_dashboard_charts"
+              action="action_ai_provider_log_graph"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_dashboard_chart_cost"
+              name="Cost by Provider"
+              parent="menu_ai_dashboard_charts"
+              action="action_ai_provider_log_graph_cost"
+              sequence="30"/>
+
+    <menuitem id="menu_ai_dashboard_chart_actions"
+              name="Actions by Type"
+              parent="menu_ai_dashboard_charts"
+              action="action_ai_execution_graph_actions"
+              sequence="40"/>
+</odoo>

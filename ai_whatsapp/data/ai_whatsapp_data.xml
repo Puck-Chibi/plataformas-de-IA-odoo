@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="wa_template_no_respuesta" model="ai.whatsapp.template">
+        <field name="name">Follow-up No Response</field>
+        <field name="technical_name">no_response_followup</field>
+        <field name="category">marketing</field>
+        <field name="language">es</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="template_body">Hola {partner_name}, soy {user_name} de {company_name}. Te escribimos para dar seguimiento a tu consulta sobre {lead_name}. ¿Te gustaría que te llamemos para conversar?</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="wa_template_volver_llamar" model="ai.whatsapp.template">
+        <field name="name">Call Back Reminder</field>
+        <field name="technical_name">call_back_reminder</field>
+        <field name="category">marketing</field>
+        <field name="language">es</field>
+        <field name="template_body">Hola {partner_name}, recordatorio de {company_name}. Quedamos en volver a conversar sobre {lead_name}. ¿Sigues interesado? ¡Esperamos tu respuesta!</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="wa_template_ganado" model="ai.whatsapp.template">
+        <field name="name">Won Lead</field>
+        <field name="technical_name">won_lead</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="template_body">Hola {partner_name}, gracias por tu preferencia en {company_name}. Ya estamos preparando tu cotización para {lead_name}. Te contactaremos en breve con los detalles.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="wa_template_producto_entregado" model="ai.whatsapp.template">
+        <field name="name">Product Delivered</field>
+        <field name="technical_name">product_delivered</field>
+        <field name="category">marketing</field>
+        <field name="language">es</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="template_body">Hola {partner_name}, esperamos que todo esté conforme con tu pedido de {company_name}. ¿Te gustaría dejarnos tu opinión o necesitas algo más?</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <record id="wa_template_perdido" model="ai.whatsapp.template">
+        <field name="name">Lost Lead Follow-up</field>
+        <field name="technical_name">lost_lead_followup</field>
+        <field name="category">marketing</field>
+        <field name="language">es</field>
+        <field name="template_body">Hola {partner_name}, soy {user_name} de {company_name}. Vimos que {lead_name} no era lo que buscabas en este momento. ¿Te importaría contarnos cómo podemos mejorar? ¡Estamos aquí para cuando nos necesites!</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <!-- Add the WhatsApp template selector prompt if not already in ai_core -->
+    <record id="prompt_whatsapp_selector" model="ai.prompt">
+        <field name="name">WhatsApp Template Selector</field>
+        <field name="technical_name">whatsapp_template_select</field>
+        <field name="category">whatsapp</field>
+        <field name="template">Select the most appropriate WhatsApp template for this lead.
+
+Lead stage: {stage}
+Last interaction: {last_interaction}
+Customer profile: {profile}
+
+Available templates: {available_templates}
+
+Respond with the template name and brief justification.</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <!-- Lead Recovery: generate personalized WhatsApp message -->
+    <record id="prompt_lead_recovery_message" model="ai.prompt">
+        <field name="name">Lead Recovery Message</field>
+        <field name="technical_name">lead_recovery_message</field>
+        <field name="category">whatsapp</field>
+        <field name="template">Generate a persuasive WhatsApp recovery message for a lost lead.
+
+Lead: {lead_name}
+Partner: {partner_name}
+Current Stage: {stage}
+
+Sales History:
+{sales_history}
+
+Memory:
+{memory}
+
+Rules:
+- Write in Spanish (Argentina)
+- Friendly, warm tone, not pushy
+- Refer to what they previously showed interest in
+- Offer something of value (new product, promotion, improvement)
+- Keep it under 200 characters
+- Include a call to action
+- Sign with the company name</field>
+        <field name="is_active" eval="True"/>
+    </record>
+
+    <!-- Reply Analyzer: detect purchase intent from incoming WhatsApp -->
+    <record id="prompt_lead_reply_analyzer" model="ai.prompt">
+        <field name="name">WhatsApp Reply Analyzer</field>
+        <field name="technical_name">lead_reply_analyzer</field>
+        <field name="category">whatsapp</field>
+        <field name="template">Analyze this WhatsApp reply from a lead for purchase intent.
+
+Partner: {partner_name}
+Lead: {lead_name}
+Current Stage: {lead_stage}
+Sales History: {sales_history}
+
+Message: {message}
+
+Determine:
+- INTENT: HIGH (ready to buy / asking for quote), MEDIUM (interested / asking questions), or LOW (not interested / generic)
+- CONFIDENCE: percentage 0-100
+- REASON: brief reason for the classification
+
+Respond with:
+INTENT: [HIGH/MEDIUM/LOW]
+CONFIDENCE: [0-100]%
+REASON: [brief reason]</field>
+        <field name="is_active" eval="True"/>
+    </record>
+</odoo>

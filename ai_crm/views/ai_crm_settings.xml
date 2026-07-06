@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_crm_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.form.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="5"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Agents" string="AI Agents" name="ai_agents">
+                    <block title="CRM Agent Settings" id="ai_crm_agent_settings"
+                           groups="ai_core.group_ai_admin">
+                        <setting help="Agent used to analyze new contacts and classify them">
+                            <field name="ai_contact_agent_id"/>
+                        </setting>
+                        <setting help="Agent used to manage CRM leads, detect intent, and suggest stages">
+                            <field name="ai_crm_agent_id"/>
+                        </setting>
+                        <setting help="Default AI provider for new agents">
+                            <field name="ai_default_provider_id"/>
+                        </setting>
+                    </block>
+                    <block title="WhatsApp Integration" id="ai_whatsapp_settings"
+                           groups="ai_core.group_ai_admin">
+                        <setting help="Select the WhatsApp provider to use">
+                            <field name="whatsapp_provider_type"/>
+                        </setting>
+                        <setting help="Token configured in Meta Developer portal for webhook verification">
+                            <field name="whatsapp_webhook_verify_token"/>
+                        </setting>
+                        <setting help="Phone number ID from Meta Business Platform">
+                            <field name="whatsapp_meta_phone_number_id"/>
+                        </setting>
+                        <setting help="System user access token with WhatsApp permissions">
+                            <field name="whatsapp_meta_access_token" password="True"/>
+                        </setting>
+                        <setting help="App Secret used to verify incoming webhook signatures (X-Hub-Signature-256)">
+                            <field name="whatsapp_meta_app_secret" password="True"/>
+                        </setting>
+                    </block>
+                    <block title="Automation" id="ai_automation_settings"
+                           groups="ai_core.group_ai_admin">
+                        <setting help="Automatically analyze new contacts with AI">
+                            <field name="auto_analyze_new_partner"/>
+                        </setting>
+                        <setting help="Minimum AI interest level required to auto-create a CRM lead">
+                            <field name="interest_threshold"/>
+                        </setting>
+                        <setting help="How often the automated CRM Agent batch analysis runs">
+                            <field name="ai_crm_cron_interval"/>
+                        </setting>
+                        <setting help="Maximum contacts to process per cron run for batch lead creation">
+                            <field name="batch_lead_cron_limit"/>
+                        </setting>
+                        <setting help="When enabled, AI agents log what they WOULD do without making actual changes. Keep ON until you verify behavior.">
+                            <field name="ai_dry_mode"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
